@@ -31,6 +31,8 @@
         <!-- Scripts -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @livewireStyles
+        @livewireScripts
     </head>
     <body class="bg-[#0a0a12] text-slate-200 min-h-screen antialiased">
         
