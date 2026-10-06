@@ -67,7 +67,7 @@
                                               'ring-emerald-500/40': status === 'VALID',
                                               'ring-rose-500/40': status === 'INVALID'
                                             }">
-                                            <option value="" class="bg-[#13131f] text-slate-500">-- Pilih --</option>
+                                            <option value="PENDING" class="bg-[#13131f] text-slate-500">PENDING</option>
                                             <option value="VALID" class="bg-[#13131f]">VALID</option>
                                             <option value="INVALID" class="bg-[#13131f]">INVALID</option>
                                         </select>

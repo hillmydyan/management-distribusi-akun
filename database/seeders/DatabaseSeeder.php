@@ -53,7 +53,7 @@ class DatabaseSeeder extends Seeder
         ]);
         $superAdmin->assignRole($roleSuperAdmin);
 
-        // 3. Regions
+        // 3. Regions & Categories
         $regions = [
             ['name' => 'Indonesia', 'code' => 'ID'],
             ['name' => 'Malaysia', 'code' => 'MY'],
@@ -63,6 +63,9 @@ class DatabaseSeeder extends Seeder
         foreach ($regions as $region) {
             Region::create($region);
         }
+
+        \App\Models\AccountCategory::create(['name' => 'Akun Baru']);
+        \App\Models\AccountCategory::create(['name' => 'Akun Lama']);
 
         // 4. Yellow Cart Failure Categories
         $failures = [
