@@ -36,22 +36,12 @@ class Index extends Component
 
         $this->verificationsData = [];
         foreach ($accounts as $account) {
-            $this->verificationsData[$account->id] = [
+            $this->verificationsData['acc_' . $account->id] = [
                 'status' => 'PENDING',
                 'notes' => '',
             ];
         }
     }
-    public function updateStatus($accountId, $status)
-    {
-        $this->verificationsData[$accountId]['status'] = $status;
-    }
-
-    public function updateNotes($accountId, $notes)
-    {
-        $this->verificationsData[$accountId]['notes'] = $notes;
-    }
-
     public function simpanSemua()
     {
         $this->validate();
@@ -59,7 +49,9 @@ class Index extends Component
 
         $error = false;
         $count = 0;
-        foreach ($this->verificationsData as $accountId => $data) {
+        foreach ($this->verificationsData as $key => $data) {
+            $accountId = str_replace('acc_', '', $key);
+            
             if ($data['status'] === 'VALID' || $data['status'] === 'INVALID') {
                 if ($data['status'] === 'INVALID' && empty($data['notes'])) {
                     session()->flash('error', 'Catatan wajib diisi untuk akun yang INVALID.');
