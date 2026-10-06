@@ -45,6 +45,14 @@ class DatabaseSeeder extends Seeder
         ]);
         $hr->assignRole($roleHr);
 
+        $roleSuperAdmin = Role::create(['name' => 'super_admin']);
+        $superAdmin = User::create([
+            'name' => 'Super Admin',
+            'email' => 'superadmin@example.com',
+            'password' => Hash::make('password'),
+        ]);
+        $superAdmin->assignRole($roleSuperAdmin);
+
         // 3. Regions
         $regions = [
             ['name' => 'Indonesia', 'code' => 'ID'],

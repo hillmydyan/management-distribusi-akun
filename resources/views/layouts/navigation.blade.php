@@ -3,9 +3,8 @@
         
         <!-- Logo -->
         <div class="shrink-0 flex items-center">
-            <a href="{{ route('dashboard') }}" class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-sky-400 flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.4)]">
-                <!-- Simple white logo or text -->
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <a href="{{ route('dashboard') }}" class="flex items-center">
+                <img src="{{ asset('kurma-group-logo-asli-hd-putih.png') }}" alt="Kurma Group" class="h-10 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
             </a>
         </div>
 
