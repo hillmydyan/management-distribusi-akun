@@ -42,6 +42,16 @@ class Index extends Component
             ];
         }
     }
+    public function updateStatus($accountId, $status)
+    {
+        $this->verificationsData[$accountId]['status'] = $status;
+    }
+
+    public function updateNotes($accountId, $notes)
+    {
+        $this->verificationsData[$accountId]['notes'] = $notes;
+    }
+
     public function simpanSemua()
     {
         $this->validate();
