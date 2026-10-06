@@ -49,7 +49,11 @@
                     <tbody>
                         @forelse ($accounts as $index => $account)
                             <!-- Data Row -->
-                            <tr wire:key="account-{{ $account->id }}" class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150" x-data="{ status: 'PENDING' }">
+                            <tr wire:key="account-{{ $account->id }}" class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150" 
+                                x-data="{ 
+                                    status: $wire.entangle('verificationsData.acc_{{ $account->id }}.status'),
+                                    notes: $wire.entangle('verificationsData.acc_{{ $account->id }}.notes')
+                                }">
                                 <td class="px-5 py-4 align-top">
                                     <div class="text-slate-400 text-xs">{{ $loop->iteration }}</div>
                                     <div class="text-white font-medium mt-0.5">{{ $account->tiktok_username ?? '-' }}</div>
@@ -61,7 +65,7 @@
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     <div class="relative">
-                                        <select wire:model="verificationsData.acc_{{ $account->id }}.status" x-on:change="status = $event.target.value"
+                                        <select x-model="status"
                                             class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white/[0.06] transition-all duration-200 w-full appearance-none cursor-pointer pr-10"
                                             :class="{
                                               'ring-emerald-500/40': status === 'VALID',
@@ -76,7 +80,7 @@
                                     </div>
                                 </td>
                                 <td class="px-5 py-4 align-top">
-                                    <input wire:model="verificationsData.acc_{{ $account->id }}.notes" type="text" 
+                                    <input x-model="notes" type="text" 
                                         class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white/[0.06] transition-all duration-200 w-full"
                                         :class="{ 'ring-rose-500/40': status === 'INVALID' }"
                                         :placeholder="status === 'INVALID' ? 'Wajib diisi untuk INVALID...' : 'Catatan (opsional)'"
