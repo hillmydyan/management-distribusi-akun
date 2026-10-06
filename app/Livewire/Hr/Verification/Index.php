@@ -45,7 +45,6 @@ class Index extends Component
     public function simpanSemua()
     {
         $this->validate();
-        \Illuminate\Support\Facades\Log::info('SimpanSemua dipanggil! Data: ' . json_encode($this->verificationsData));
 
         $error = false;
         $count = 0;
@@ -104,8 +103,6 @@ class Index extends Component
             ->with(['region'])
             ->latest()
             ->get();
-
-        \Illuminate\Support\Facades\Log::info('HR Verification render called. Accounts count: ' . count($accounts));
 
         return view('livewire.hr.verification.index', [
             'accounts' => $accounts,
