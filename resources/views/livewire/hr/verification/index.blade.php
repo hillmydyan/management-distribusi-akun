@@ -49,7 +49,7 @@
                     <tbody>
                         @forelse ($accounts as $index => $account)
                             <!-- Data Row -->
-                            <tr class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150" x-data="{ status: 'PENDING' }">
+                            <tr wire:key="account-{{ $account->id }}" class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150" x-data="{ status: 'PENDING' }">
                                 <td class="px-5 py-4 align-top">
                                     <div class="text-slate-400 text-xs">{{ $loop->iteration }}</div>
                                     <div class="text-white font-medium mt-0.5">{{ $account->tiktok_username ?? '-' }}</div>
@@ -61,7 +61,7 @@
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     <div class="relative">
-                                        <select wire:model="verificationsData.{{ $account->id }}.status" x-on:change="status = $event.target.value"
+                                        <select wire:model.live="verificationsData.{{ $account->id }}.status" x-on:change="status = $event.target.value"
                                             class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white/[0.06] transition-all duration-200 w-full appearance-none cursor-pointer pr-10"
                                             :class="{
                                               'ring-emerald-500/40': status === 'VALID',
