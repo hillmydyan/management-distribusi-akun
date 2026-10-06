@@ -45,8 +45,10 @@ class Index extends Component
     public function simpanSemua()
     {
         $this->validate();
+        \Illuminate\Support\Facades\Log::info('SimpanSemua dipanggil! Data: ' . json_encode($this->verificationsData));
 
         $error = false;
+        $count = 0;
         foreach ($this->verificationsData as $accountId => $data) {
             if ($data['status'] === 'VALID' || $data['status'] === 'INVALID') {
                 if ($data['status'] === 'INVALID' && empty($data['notes'])) {
@@ -55,25 +57,36 @@ class Index extends Component
                     continue;
                 }
 
-                AccountVerification::create([
-                    'account_id' => $accountId,
-                    'verified_by' => Auth::id(),
-                    'status' => $data['status'],
-                    'notes' => $data['notes'] ?? null,
-                    'verified_at' => now(),
-                ]);
+                try {
+                    AccountVerification::create([
+                        'account_id' => $accountId,
+                        'verified_by' => Auth::id(),
+                        'status' => $data['status'],
+                        'notes' => $data['notes'] ?? null,
+                        'verified_at' => now(),
+                    ]);
 
-                AccountHistory::create([
-                    'account_id' => $accountId,
-                    'user_id' => Auth::id(),
-                    'action' => 'HR_VERIFICATION',
-                    'description' => 'Validasi HR: ' . $data['status'],
-                ]);
+                    AccountHistory::create([
+                        'account_id' => $accountId,
+                        'user_id' => Auth::id(),
+                        'action' => 'HR_VERIFICATION',
+                        'description' => 'Validasi HR: ' . $data['status'],
+                    ]);
+                    
+                    $count++;
+                } catch (\Exception $e) {
+                    session()->flash('error', 'Gagal menyimpan ke database: ' . $e->getMessage());
+                    $error = true;
+                }
             }
         }
 
         if (!$error) {
-            session()->flash('message', 'Validasi berhasil disimpan.');
+            if ($count > 0) {
+                session()->flash('message', "Validasi berhasil disimpan ($count akun diproses).");
+            } else {
+                session()->flash('message', 'Validasi berhasil disimpan (TIDAK ADA DATA VALID/INVALID YANG DITERIMA SERVER).');
+            }
             $this->loadData();
         }
     }
