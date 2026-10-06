@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'App Manajemen Akun') }}</title>
+        <title>{{ config('app.name', 'Manajemen Akun Kurma') }}</title>
 
         <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
@@ -66,7 +66,7 @@
                 <a href="/" class="flex items-center gap-3 group">
                     <img src="{{ asset('kurma-group-logo-asli-hd-putih.png') }}" alt="Kurma Group" class="h-14 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)] group-hover:drop-shadow-[0_0_25px_rgba(255,255,255,0.5)] transition-all duration-300">
                     <span class="text-2xl font-bold bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent group-hover:to-white transition-colors duration-300">
-                        App Manajemen
+                        Manajemen Akun Kurma
                     </span>
                 </a>
             </div>

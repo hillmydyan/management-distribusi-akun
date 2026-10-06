@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>App Manajemen Akun</title>
+        <title>Manajemen Akun Kurma</title>
         <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,7 @@
             <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <img src="{{ asset('kurma-group-logo-asli-hd-putih.png') }}" alt="Kurma Group" class="h-10 w-auto drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
-                    <span class="text-xl font-bold text-white tracking-tight">App Manajemen</span>
+                    <span class="text-xl font-bold text-white tracking-tight">Manajemen akun Kurma Group</span>
                 </div>
                 
                 <div class="flex items-center gap-4">
