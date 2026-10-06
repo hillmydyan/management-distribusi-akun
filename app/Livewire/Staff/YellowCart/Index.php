@@ -67,6 +67,17 @@ class Index extends Component
                     'processed_at' => now(),
                 ]);
 
+                // Update account status based on failure category
+                if ($data['status'] === 'FAILED' && !empty($data['failure_category_id'])) {
+                    $category = YellowCartFailureCategory::find($data['failure_category_id']);
+                    if ($category && $category->name === 'Keranjang Kuning Lepas') {
+                        Account::where('id', $accountId)->update(['account_status' => 'KERANJANG_LEPAS']);
+                    } else {
+                        // Mark as inactive if it's another failure
+                        Account::where('id', $accountId)->update(['account_status' => 'INACTIVE']);
+                    }
+                }
+
                 AccountHistory::create([
                     'account_id' => $accountId,
                     'user_id' => Auth::id(),

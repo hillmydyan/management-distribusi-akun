@@ -1,25 +1,25 @@
-<x-slot name="header">
-    <div class="flex justify-between items-center">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Akun Bermasalah (HR)') }}
-        </h2>
-    </div>
-</x-slot>
+<div>
+    <div class="max-w-[1600px] mx-auto px-6 py-8">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-semibold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                {{ __('Akun Bermasalah (HR)') }}
+            </h1>
+        </div>
 
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white shadow-sm sm:rounded-lg overflow-hidden">
+        <div class="bg-white/[0.03] ring-1 ring-white/[0.08] rounded-2xl overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+                <table class="w-full text-sm min-w-[900px]">
+                    <thead>
                         <tr>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No / Tgl Dicek</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Username & Email</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Masalah</th>
-                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Keterangan</th>
+                            <th class="w-[15%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">NO / TGL DICEK</th>
+                            <th class="w-[25%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">USERNAME & EMAIL</th>
+                            <th class="w-[25%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">MASALAH</th>
+                            <th class="w-[35%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">KETERANGAN</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody>
                         @forelse ($accounts as $account)
                             @php
                                 $problemSource = '-';
@@ -53,31 +53,39 @@
                                     $problemNotes = 'Status akun diubah secara manual menjadi ' . $account->account_status;
                                 }
                             @endphp
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm font-medium text-gray-900">{{ $loop->iteration }}</div>
-                                    <div class="text-sm text-gray-500">
+                            <tr class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150">
+                                <td class="px-5 py-4 align-top">
+                                    <div class="text-white font-medium mb-1">{{ $loop->iteration }}</div>
+                                    <div class="text-slate-400 text-xs">
                                         {{ $problemDate ? \Carbon\Carbon::parse($problemDate)->format('d M Y') : '-' }}
                                     </div>
-                                    <div class="text-xs text-gray-400 mt-1 font-semibold">{{ $problemSource }}</div>
+                                    <div class="text-[10px] text-slate-500 mt-1.5 uppercase font-semibold tracking-wide">{{ $problemSource }}</div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm text-gray-900">{{ $account->tiktok_username ?? '-' }}</div>
-                                    <div class="text-sm text-gray-500">{{ $account->google_email ?? '-' }}</div>
+                                <td class="px-5 py-4 align-top">
+                                    <div class="text-white font-medium">{{ $account->tiktok_username ?? '-' }}</div>
+                                    <div class="text-slate-400 text-xs font-mono mt-1">{{ $account->google_email ?? '-' }}</div>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                                <td class="px-5 py-4 align-top">
+                                    <span class="inline-flex items-center gap-1.5 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded-md px-2 py-1 text-xs font-bold uppercase tracking-wider">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                                         {{ str_replace('_', ' ', $problemStatus) }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate" title="{{ $problemNotes ?? '-' }}">
-                                    {{ $problemNotes ?? '-' }}
+                                <td class="px-5 py-4 align-top">
+                                    <div class="text-slate-300 text-sm max-w-sm truncate" title="{{ $problemNotes ?? '-' }}">
+                                        {{ $problemNotes ?? '-' }}
+                                    </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-6 py-4 text-center text-gray-500">
-                                    Tidak ada akun bermasalah.
+                                <td colspan="4" class="px-5 py-4">
+                                    <div class="py-16 text-center">
+                                        <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/[0.08] flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path></svg>
+                                        </div>
+                                        <p class="text-slate-500 text-sm font-medium">Tidak ada akun bermasalah. Bagus!</p>
+                                    </div>
                                 </td>
                             </tr>
                         @endforelse

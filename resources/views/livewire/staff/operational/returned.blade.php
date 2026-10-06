@@ -1,95 +1,102 @@
 <div>
-    <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+    <div class="max-w-[1600px] mx-auto px-6 py-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-2xl font-semibold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
                 {{ __('Akun Dikembalikan dari Operasional') }}
-            </h2>
+            </h1>
         </div>
-    </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            
-            @if (session()->has('message'))
-                <div class="mb-4 p-4 bg-green-100 text-green-700 rounded-md">
-                    {{ session('message') }}
-                </div>
-            @endif
-
-            @if (session()->has('error'))
-                <div class="mb-4 p-4 bg-red-100 text-red-700 rounded-md">
-                    {{ session('error') }}
-                </div>
-            @endif
-
-            <div class="bg-white shadow-sm sm:rounded-lg overflow-hidden">
-                <div class="p-6 text-gray-900 border-b border-gray-200 bg-gray-50">
-                    <p class="text-sm">Berikut adalah akun yang dikembalikan oleh tim Operasional (misal karena typo username atau tidak ditemukan). Anda bisa mengubah username di sini lalu mengirimnya ulang.</p>
-                </div>
-                
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No Akun / PIC</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Username TikTok</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Keterangan Ops</th>
-                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            @forelse ($processes as $process)
-                                <tr wire:key="process-{{ $process->id }}">
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm text-gray-900">{{ $process->account->account_number }}</div>
-                                        <div class="text-xs text-gray-500 mt-1">PIC: {{ optional($process->pic)->name ?? '-' }}</div>
-                                    </td>
-                                    
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                        @if($editingProcessId === $process->id)
-                                            <div class="flex items-center space-x-2">
-                                                <input wire:model="editingUsername" type="text" class="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" @keydown.enter="$wire.updateUsername()">
-                                                <button type="button" wire:click.prevent="updateUsername" class="text-green-600 hover:text-green-800 font-bold bg-green-100 px-2 py-1 rounded">Simpan</button>
-                                                <button type="button" wire:click.prevent="cancelEdit" class="text-gray-500 hover:text-gray-700 bg-gray-100 px-2 py-1 rounded">Batal</button>
-                                            </div>
-                                            @error('editingUsername') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
-                                        @else
-                                            <div class="flex items-center space-x-2">
-                                                <span class="text-gray-900">{{ $process->account->tiktok_username ?? '-' }}</span>
-                                                <button wire:click="editUsername({{ $process->id }}, '{{ $process->account->tiktok_username }}')" class="text-blue-500 hover:text-blue-700 underline text-xs">
-                                                    Edit
-                                                </button>
-                                            </div>
-                                            <div class="text-xs text-gray-500 mt-1">{{ $process->account->google_email ?? '-' }}</div>
-                                        @endif
-                                    </td>
-
-                                    <td class="px-6 py-4 text-sm text-gray-900">
-                                        <span class="font-bold text-red-600">Alasan: </span>
-                                        {{ $process->notes ?? 'Tidak ada keterangan.' }}
-                                    </td>
-
-                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                        <button wire:click="resend({{ $process->id }})" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-md text-xs">
-                                            Kirim Ulang ke Ops
-                                        </button>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4" class="px-6 py-4 text-center text-gray-500">
-                                        Tidak ada akun yang dikembalikan.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="px-6 py-4 border-t border-gray-200">
-                    {{ $processes->links() }}
-                </div>
+        @if (session()->has('message'))
+            <div class="flex items-start gap-3 bg-emerald-500/[0.07] ring-1 ring-emerald-500/20 rounded-2xl px-5 py-4 mb-5">
+                <svg class="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <p class="text-emerald-200/90 text-sm leading-relaxed">{{ session('message') }}</p>
             </div>
+        @endif
+
+        @if (session()->has('error'))
+            <div class="flex items-start gap-3 bg-rose-500/[0.07] ring-1 ring-rose-500/20 rounded-2xl px-5 py-4 mb-5">
+                <svg class="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <p class="text-rose-200/90 text-sm leading-relaxed">{{ session('error') }}</p>
+            </div>
+        @endif
+
+        <div class="bg-white/[0.03] ring-1 ring-white/[0.08] rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm min-w-[1000px]">
+                    <thead>
+                        <tr>
+                            <th class="w-[22%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">NO AKUN / PIC</th>
+                            <th class="w-[25%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">USERNAME TIKTOK</th>
+                            <th class="w-[35%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">KETERANGAN OPS</th>
+                            <th class="w-[18%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($processes as $process)
+                            <tr wire:key="process-{{ $process->id }}" class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150">
+                                <td class="px-5 py-4 align-top">
+                                    <div class="text-white font-mono font-medium">{{ $process->account->account_number }}</div>
+                                    <div class="text-slate-400 text-xs mt-1">PIC: <span class="text-indigo-400">{{ optional($process->pic)->name ?? '-' }}</span></div>
+                                </td>
+                                
+                                <td class="px-5 py-4 align-top">
+                                    @if($editingProcessId === $process->id)
+                                        <div class="flex items-center gap-2">
+                                            <input wire:model="editingUsername" type="text" class="bg-white/[0.04] ring-1 ring-white/10 rounded-lg px-2.5 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-full transition-all" @keydown.enter="$wire.updateUsername()">
+                                            <button type="button" wire:click.prevent="updateUsername" class="inline-flex items-center justify-center bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition-all">Simpan</button>
+                                            <button type="button" wire:click.prevent="cancelEdit" class="inline-flex items-center justify-center bg-white/[0.06] hover:bg-white/[0.1] text-slate-300 ring-1 ring-white/10 text-xs font-medium px-2.5 py-1.5 rounded-lg transition-all">Batal</button>
+                                        </div>
+                                        @error('editingUsername') <span class="text-rose-400 text-xs mt-1.5 block">{{ $message }}</span> @enderror
+                                    @else
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-white font-medium">{{ $process->account->tiktok_username ?? '-' }}</span>
+                                            <button wire:click="editUsername({{ $process->id }}, '{{ $process->account->tiktok_username }}')" class="text-indigo-400 hover:text-indigo-300 text-xs font-medium underline underline-offset-2 transition-colors">
+                                                Edit
+                                            </button>
+                                        </div>
+                                        <div class="text-slate-400 text-xs font-mono mt-1">{{ $process->account->google_email ?? '-' }}</div>
+                                    @endif
+                                </td>
+
+                                <td class="px-5 py-4 align-top">
+                                    <div class="inline-flex items-start gap-1.5 bg-rose-500/[0.07] ring-1 ring-rose-500/20 rounded-lg px-3 py-2">
+                                        <svg class="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                        <div>
+                                            <span class="text-rose-400 font-semibold text-xs block mb-0.5">Alasan Dikembalikan:</span>
+                                            <span class="text-rose-200/90 text-sm">{{ $process->notes ?? 'Tidak ada keterangan.' }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td class="px-5 py-4 align-top">
+                                    <button wire:click="resend({{ $process->id }})" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-400 hover:to-blue-400 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.3)] hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] active:scale-[0.98] transition-all duration-200 whitespace-nowrap">
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                        Kirim Ulang ke Ops
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="px-5 py-4">
+                                    <div class="py-16 text-center">
+                                        <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/[0.08] flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path></svg>
+                                        </div>
+                                        <p class="text-slate-500 text-sm font-medium">Tidak ada akun yang dikembalikan.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            @if($processes->hasPages())
+            <div class="px-5 py-4 border-t border-white/[0.06]">
+                {{ $processes->links() }}
+            </div>
+            @endif
         </div>
     </div>
 </div>

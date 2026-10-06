@@ -10,6 +10,28 @@ use Illuminate\Support\Facades\Auth;
 class Index extends Component
 {
     public $returnCategories = [];
+    public $isAdvertised = [];
+
+    public function mount()
+    {
+        $processes = OperationalProcess::with('account')
+            ->where('pic_user_id', Auth::id())
+            ->where('status', 'COMPLETED')
+            ->get();
+            
+        foreach ($processes as $process) {
+            $this->isAdvertised[$process->account_id] = (bool) $process->account->is_advertised;
+        }
+    }
+
+    public function updatedIsAdvertised($value, $accountId)
+    {
+        $account = \App\Models\Account::find($accountId);
+        if ($account) {
+            $account->update(['is_advertised' => $value]);
+            session()->flash('message', 'Status iklan akun berhasil diperbarui.');
+        }
+    }
 
     public function kembalikan($processId)
     {
@@ -31,6 +53,9 @@ class Index extends Component
             ]);
 
             session()->flash('message', 'Akun berhasil dikembalikan ke Staff.');
+            
+            // Reload local data
+            $this->mount();
         }
     }
 

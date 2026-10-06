@@ -17,6 +17,7 @@ class Account extends Model
         'device_id',
         'region_id',
         'account_status',
+        'is_advertised',
         'account_source',
         'created_by',
     ];

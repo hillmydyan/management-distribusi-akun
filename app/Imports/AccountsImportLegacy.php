@@ -32,15 +32,31 @@ class AccountsImportLegacy implements ToCollection, WithHeadingRow
 
             $account_number = 'ACC-' . date('Ymd') . '-' . strtoupper(Str::random(4));
 
+            $isDistributedStr = strtoupper(trim($row['is_distributed'] ?? 'NO'));
+            $isAdvertisedStr = strtoupper(trim($row['is_advertised'] ?? 'NO'));
+            $marketingName = trim($row['marketing_name'] ?? '');
+
+            $isDistributed = in_array($isDistributedStr, ['YES', 'Y', '1', 'TRUE']);
+            $isAdvertised = in_array($isAdvertisedStr, ['YES', 'Y', '1', 'TRUE']);
+
+            $regionVal = trim($row['region_id'] ?? '');
+            if (is_numeric($regionVal)) {
+                $regionId = $regionVal;
+            } else {
+                $region = \App\Models\Region::where('name', 'LIKE', '%' . $regionVal . '%')->first();
+                $regionId = $region ? $region->id : 1; // Default to Indonesia jika tidak ketemu
+            }
+
             $account = Account::create([
                 'account_number' => $account_number,
                 'tiktok_username' => $row['tiktok_username'] ?? null,
                 'google_email' => $row['google_email'],
                 'google_password' => encrypt($row['google_password']),
                 'device_id' => $deviceId,
-                'region_id' => $row['region_id'],
+                'region_id' => $regionId,
                 'account_status' => $row['account_status'] ?? 'ACTIVE',
                 'account_source' => 'LEGACY',
+                'is_advertised' => $isAdvertised,
                 'created_by' => Auth::id(),
             ]);
 
@@ -51,7 +67,50 @@ class AccountsImportLegacy implements ToCollection, WithHeadingRow
                 'description' => 'Akun lama dibuat (Via Excel)',
             ]);
             
-            // Legacy accounts do not get OperationalProcess
+            // Bypass Yellow Cart
+            \App\Models\YellowCartProcess::create([
+                'account_id' => $account->id,
+                'status' => 'SUCCESS',
+                'processed_by' => Auth::id(),
+                'notes' => 'Auto-pass for legacy account',
+                'processed_at' => now(),
+            ]);
+
+            // Bypass HR Verification
+            \App\Models\AccountVerification::create([
+                'account_id' => $account->id,
+                'status' => 'VALID',
+                'verified_by' => Auth::id(),
+                'notes' => 'Auto-pass for legacy account',
+                'verified_at' => now(),
+            ]);
+
+            if ($isDistributed) {
+                $holderId = null;
+                if (!empty($marketingName)) {
+                    $holder = \App\Models\MarketingHolder::firstOrCreate(
+                        ['name' => $marketingName],
+                        ['status' => 'ACTIVE']
+                    );
+                    $holderId = $holder->id;
+                }
+
+                \App\Models\AccountDistribution::create([
+                    'account_id' => $account->id,
+                    'holder_id' => $holderId,
+                    'status' => 'DISTRIBUTED',
+                    'distributed_at' => now(),
+                    'taken_at' => now(),
+                    'notes' => 'Legacy account imported as distributed',
+                ]);
+
+                AccountHistory::create([
+                    'account_id' => $account->id,
+                    'user_id' => Auth::id(),
+                    'action' => 'DISTRIBUTED_TO_MARKETING',
+                    'description' => 'Didistribusikan ke Marketing (Via Excel)',
+                ]);
+            }
         }
     }
 }

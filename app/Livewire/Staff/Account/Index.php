@@ -107,7 +107,7 @@ class Index extends Component
     public function saveExcel()
     {
         $this->validate([
-            'excel_file' => 'required|file|mimes:xlsx,xls,csv|max:10240',
+            'excel_file' => 'required|file|mimes:xlsx,xls,csv,txt|max:10240',
         ]);
         
         Excel::import(new AccountsImportLegacy, $this->excel_file->getRealPath());
@@ -115,6 +115,32 @@ class Index extends Component
         session()->flash('message', 'Akun lama berhasil diimpor dari Excel.');
         $this->toggleExcelForm();
         $this->reset(['excel_file']);
+    }
+
+    public function downloadTemplate()
+    {
+        $headers = [
+            "Content-type"        => "text/csv",
+            "Content-Disposition" => "attachment; filename=template_akun_lama.csv",
+            "Pragma"              => "no-cache",
+            "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+            "Expires"             => "0"
+        ];
+
+        $columns = [
+            'tiktok_username', 'google_email', 'google_password', 'region_id', 'phone_number', 
+            'account_status', 'is_distributed', 'marketing_name', 'is_advertised'
+        ];
+
+        $callback = function() use($columns) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, $columns);
+            fputcsv($file, ['@contoh_akun1', 'email1@gmail.com', 'pass123', '1', '1', 'ACTIVE', 'YES', 'Andi', 'YES']);
+            fputcsv($file, ['@contoh_akun2', 'email2@gmail.com', 'pass123', '2', '2', 'ACTIVE', 'NO', '', 'NO']);
+            fclose($file);
+        };
+
+        return response()->streamDownload($callback, 'template_akun_lama.csv', $headers);
     }
 
     public function render()

@@ -11,7 +11,7 @@ class Index extends Component
 {
     public $notes = [];
 
-    public function terima($processId)
+    public function terima($processId, $flash = true)
     {
         $process = OperationalProcess::find($processId);
         
@@ -28,7 +28,9 @@ class Index extends Component
                 'description' => 'Akun diterima oleh tim Operasional',
             ]);
 
-            session()->flash('message', 'Akun berhasil diterima.');
+            if ($flash) {
+                session()->flash('message', 'Akun berhasil diterima.');
+            }
         }
     }
 
@@ -64,7 +66,7 @@ class Index extends Component
 
         $count = 0;
         foreach ($processes as $process) {
-            $this->terima($process->id);
+            $this->terima($process->id, false);
             $count++;
         }
 

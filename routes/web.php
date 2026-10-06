@@ -45,6 +45,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/distribution', \App\Livewire\Hr\Distribution\Index::class)->name('hr.distribution.index');
         Route::get('/hr/problematic', \App\Livewire\Hr\Problematic\Index::class)->name('hr.problematic.index');
     });
+
+    // SUPER ADMIN ROUTES
+    Route::group(['middleware' => ['role:super_admin']], function () {
+        Route::get('/super-admin/users', \App\Livewire\SuperAdmin\User\Index::class)->name('super-admin.users.index');
+    });
 });
 
 require __DIR__.'/auth.php';
