@@ -69,6 +69,16 @@
                 <p class="text-xs font-medium text-slate-400 tracking-wide">Kerkun Berhasil</p>
                 <p class="text-4xl font-bold mt-1 bg-gradient-to-r from-violet-300 to-purple-400 bg-clip-text text-transparent">{{ number_format($kerkunBerhasil) }}</p>
             </div>
+
+            <!-- Akun Bermasalah : Merah Tua/Pink -->
+            <div class="group relative bg-white/[0.04] ring-1 ring-white/[0.08] rounded-2xl p-5 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:ring-pink-400/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.3),0_0_24px_rgba(236,72,153,0.12)]">
+                <div class="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-pink-500/10 blur-2xl group-hover:bg-pink-500/20 transition-colors"></div>
+                <div class="w-9 h-9 rounded-xl bg-pink-500/15 ring-1 ring-pink-500/20 flex items-center justify-center mb-4">
+                    <svg class="w-[18px] h-[18px] text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path></svg>
+                </div>
+                <p class="text-xs font-medium text-slate-400 tracking-wide">Akun Bermasalah</p>
+                <p class="text-4xl font-bold mt-1 bg-gradient-to-r from-pink-300 to-rose-400 bg-clip-text text-transparent">{{ number_format($akunBermasalah) }}</p>
+            </div>
         </div>
 
         <!-- Chart Section -->

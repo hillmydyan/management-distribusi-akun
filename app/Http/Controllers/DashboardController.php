@@ -39,8 +39,22 @@ class DashboardController extends Controller
             // "kerkun berhasil"
             $kerkunBerhasil = \App\Models\YellowCartProcess::where('status', 'SUCCESS')->count();
 
+            // "Total akun bermasalah"
+            $akunBermasalah = \App\Models\Account::where(function($query) {
+                $query->whereHas('yellowCartProcesses', function($q) {
+                    $q->where('status', 'FAILED');
+                })
+                ->orWhereHas('stockChecks', function($q) {
+                    $q->whereIn('status', ['KERANJANG_LEPAS', 'BANNED', 'GANTI_DEVICE']);
+                })
+                ->orWhereHas('verifications', function($q) {
+                    $q->where('status', 'INVALID');
+                })
+                ->orWhereNotIn('account_status', ['ACTIVE', 'LOGOUT']);
+            })->count();
+
             return view('dashboard.staff', compact(
-                'regions', 'totalAkun', 'totalAkunAktif', 'akunDiproses', 'akunGagalKerkun', 'akunKerkunLepas', 'kerkunBerhasil'
+                'regions', 'totalAkun', 'totalAkunAktif', 'akunDiproses', 'akunGagalKerkun', 'akunKerkunLepas', 'kerkunBerhasil', 'akunBermasalah'
             ));
         } elseif ($user->hasRole('operasional')) {
             $akunMasuk = \App\Models\OperationalProcess::where('pic_user_id', $user->id)
