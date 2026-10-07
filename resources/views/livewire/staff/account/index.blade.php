@@ -168,13 +168,14 @@
                 <table class="w-full table-fixed text-sm min-w-[1200px]">
                     <thead>
                         <tr>
-                            <th class="w-[8%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">NO / TANGGAL</th>
-                            <th class="w-[20%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">USER / EMAIL / PW</th>
-                            <th class="w-[12%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">REGION / DEVICE</th>
-                            <th class="w-[15%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">SOURCE & STATUS</th>
-                            <th class="w-[15%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">STATUS OPERASIONAL</th>
-                            <th class="w-[12%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">KERANJANG KUNING</th>
-                            <th class="w-[10%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">VALIDASI HR</th>
+                            <th class="w-[7%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">NO / TANGGAL</th>
+                            <th class="w-[18%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">USER / EMAIL / PW</th>
+                            <th class="w-[10%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">REGION / DEVICE</th>
+                            <th class="w-[13%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">SOURCE & STATUS</th>
+                            <th class="w-[13%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">STATUS OPERASIONAL</th>
+                            <th class="w-[11%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">KERANJANG KUNING</th>
+                            <th class="w-[8%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">VALIDASI HR</th>
+                            <th class="w-[12%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">DISTRIBUSI</th>
                             <th class="w-[8%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">AKSI</th>
                         </tr>
                     </thead>
@@ -282,6 +283,20 @@
                                     @endif
                                 </td>
                                 <td class="px-5 py-4 align-top">
+                                    @php
+                                        $dist = $account->distributions->last();
+                                    @endphp
+                                    @if($dist && $dist->status == 'DISTRIBUTED')
+                                        <div class="text-indigo-400 font-medium">{{ optional($dist->holder)->name ?? 'Marketing' }}</div>
+                                        <div class="text-slate-400 text-xs mt-0.5">{{ \Carbon\Carbon::parse($dist->taken_at)->format('d M Y') }}</div>
+                                        @if($dist->username_new)
+                                            <div class="text-sky-400 text-xs mt-0.5">{{ $dist->username_new }}</div>
+                                        @endif
+                                    @else
+                                        <span class="text-slate-500">-</span>
+                                    @endif
+                                </td>
+                                <td class="px-5 py-4 align-top">
                                     @role('hr')
                                         <a href="{{ route('staff.accounts.edit', $account->id) }}" class="inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1] text-slate-200 ring-1 ring-white/10 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
@@ -292,7 +307,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="px-5 py-4">
+                                <td colspan="9" class="px-5 py-4">
                                     <div class="py-20 text-center">
                                         <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/[0.08] flex items-center justify-center">
                                             <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
