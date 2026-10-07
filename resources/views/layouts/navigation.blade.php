@@ -14,7 +14,7 @@
                 {{ __('Dashboard') }}
             </x-nav-link>
 
-            @role('staff_akun|hr')
+            @role('staff_akun|hr|operasional')
                 <x-nav-link :href="route('staff.accounts.index')" :active="request()->routeIs('staff.accounts.*')">Daftar Akun</x-nav-link>
             @endrole
 
@@ -91,7 +91,7 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
             
-            @role('staff_akun|hr')
+            @role('staff_akun|hr|operasional')
                 <x-responsive-nav-link :href="route('staff.accounts.index')" :active="request()->routeIs('staff.accounts.*')">Daftar Akun</x-responsive-nav-link>
             @endrole
             @role('staff_akun')

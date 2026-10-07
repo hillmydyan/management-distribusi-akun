@@ -15,8 +15,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // SHARED ROUTES (STAFF & HR)
-    Route::group(['middleware' => ['role:staff_akun|hr']], function () {
+    // SHARED ROUTES (STAFF, HR & OPERASIONAL)
+    Route::group(['middleware' => ['role:staff_akun|hr|operasional']], function () {
         Route::get('/accounts', \App\Livewire\Staff\Account\Index::class)->name('staff.accounts.index');
     });
 
