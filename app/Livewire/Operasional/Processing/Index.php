@@ -53,15 +53,20 @@ class Index extends Component
         foreach ($this->processesData as $id => $data) {
             $process = OperationalProcess::find($id);
             if ($process) {
+                $finalProcessStatus = $data['status'];
+                if ($data['account_status'] === 'BANNED') {
+                    $finalProcessStatus = 'FAILED';
+                }
+
                 $process->update([
                     'follower' => $data['follower'],
                     'period' => $data['period'],
-                    'status' => $data['status'],
+                    'status' => $finalProcessStatus,
                     'notes' => $data['notes'],
                     'started_at' => $process->started_at ?? now(), // set started_at if not set
                 ]);
 
-                if ($data['status'] === 'COMPLETED') {
+                if ($finalProcessStatus === 'COMPLETED' || $finalProcessStatus === 'FAILED') {
                     $process->update(['completed_at' => now()]);
                 }
 
