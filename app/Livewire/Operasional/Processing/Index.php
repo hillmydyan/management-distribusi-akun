@@ -18,6 +18,7 @@ class Index extends Component
         'processesData.*.status' => 'nullable',
         'processesData.*.account_status' => 'nullable',
         'processesData.*.notes' => 'nullable',
+        'processesData.*.phone_number' => 'nullable|string|max:50',
     ];
 
     public function mount()
@@ -40,6 +41,7 @@ class Index extends Component
                 'status' => $process->status === 'RECEIVED' ? 'ON_PROGRESS' : $process->status,
                 'account_status' => $process->account->account_status,
                 'notes' => $process->notes,
+                'phone_number' => optional($process->account->device)->phone_number,
             ];
         }
     }
@@ -75,6 +77,21 @@ class Index extends Component
                         'action' => 'UPDATE_STATUS',
                         'description' => 'Status akun diubah menjadi ' . $data['account_status'],
                     ]);
+                }
+
+                // Update Device / Phone Number
+                $currentPhoneNumber = optional($process->account->device)->phone_number;
+                $newPhoneNumber = $data['phone_number'] ?? null;
+                if ($newPhoneNumber !== $currentPhoneNumber) {
+                    if (!empty($newPhoneNumber)) {
+                        $device = \App\Models\Device::firstOrCreate(
+                            ['phone_number' => $newPhoneNumber],
+                            ['device_identifier' => 'HP-' . $newPhoneNumber, 'status' => 'AVAILABLE']
+                        );
+                        $process->account->update(['device_id' => $device->id]);
+                    } else {
+                        $process->account->update(['device_id' => null]);
+                    }
                 }
             }
         }
