@@ -22,8 +22,7 @@ class Index extends Component
     public $search = '';
     public $region_id = '';
     public $status = '';
-    public $date_from = '';
-    public $date_to = '';
+    public $device_id = '';
 
     public $showManualForm = false;
     public $showExcelForm = false;
@@ -39,7 +38,7 @@ class Index extends Component
     // Excel Form
     public $excel_file;
 
-    protected $queryString = ['search', 'region_id', 'status', 'date_from', 'date_to'];
+    protected $queryString = ['search', 'region_id', 'status', 'device_id'];
 
     public function updatingSearch()
     {
@@ -180,12 +179,10 @@ class Index extends Component
             $query->where('account_status', $this->status);
         }
 
-        if ($this->date_from) {
-            $query->whereDate('created_at', '>=', $this->date_from);
-        }
-
-        if ($this->date_to) {
-            $query->whereDate('created_at', '<=', $this->date_to);
+        if ($this->device_id) {
+            $query->whereHas('device', function ($q) {
+                $q->where('phone_number', 'like', '%' . $this->device_id . '%');
+            });
         }
 
         $accounts = $query->with([

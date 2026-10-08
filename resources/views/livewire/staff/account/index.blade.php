@@ -152,13 +152,10 @@
                     </div>
                 </div>
                 <div>
-                    <label class="text-xs font-medium text-slate-400 mb-1.5 block">Tanggal Dari</label>
-                    <input wire:model.live="date_from" type="date" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white/[0.06] transition-all duration-200 w-full [color-scheme:dark]">
+                    <label class="text-xs font-medium text-slate-400 mb-1.5 block">Device ID (No HP)</label>
+                    <input wire:model.live.debounce.300ms="device_id" type="text" placeholder="Misal: 1 atau 52" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white/[0.06] transition-all duration-200 w-full">
                 </div>
-                <div>
-                    <label class="text-xs font-medium text-slate-400 mb-1.5 block">Tanggal Sampai</label>
-                    <input wire:model.live="date_to" type="date" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white/[0.06] transition-all duration-200 w-full [color-scheme:dark]">
-                </div>
+                <div></div>
             </div>
         </div>
 
@@ -190,11 +187,6 @@
                                     <div class="text-white font-medium truncate">{{ $account->tiktok_username ? Str::start($account->tiktok_username, '@') : '-' }}</div>
                                     <div class="font-mono text-slate-400 text-xs truncate mt-0.5">{{ $account->google_email ?? '-' }}</div>
                                     <div class="font-mono text-slate-500 text-xs mt-1">Pw: {{ $account->google_password ? decrypt($account->google_password) : '-' }}</div>
-                                    @if($account->is_re_raised)
-                                        <div class="mt-1.5 inline-flex items-center gap-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                                            Sedang Dinaikan Ulang
-                                        </div>
-                                    @endif
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     <div class="text-sky-400 font-medium">{{ optional($account->region)->name ?? '-' }}</div>
@@ -303,21 +295,10 @@
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     @role('hr')
-                                        <div class="flex flex-col gap-1.5">
-                                            <a href="{{ route('staff.accounts.edit', $account->id) }}" class="inline-flex items-center justify-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1] text-slate-200 ring-1 ring-white/10 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all">
-                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
-                                                Edit
-                                            </a>
-                                            <button wire:click="toggleReRaised({{ $account->id }})" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all {{ $account->is_re_raised ? 'bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 ring-1 ring-rose-500/30' : 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 ring-1 ring-emerald-500/30' }}">
-                                                @if($account->is_re_raised)
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                                    Sudah Dinaikan
-                                                @else
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                                    Naikan Ulang
-                                                @endif
-                                            </button>
-                                        </div>
+                                        <a href="{{ route('staff.accounts.edit', $account->id) }}" class="inline-flex items-center gap-1.5 bg-white/[0.06] hover:bg-white/[0.1] text-slate-200 ring-1 ring-white/10 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-all">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                            Edit
+                                        </a>
                                     @endrole
                                 </td>
                             </tr>
