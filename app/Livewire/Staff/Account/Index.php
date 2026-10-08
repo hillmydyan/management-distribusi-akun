@@ -143,6 +143,23 @@ class Index extends Component
         return response()->streamDownload($callback, 'template_akun_lama.csv', $headers);
     }
 
+    public function toggleReRaised($accountId)
+    {
+        // Only HR should be able to toggle this ideally, but we can do a role check
+        if (Auth::user()->hasRole('hr')) {
+            $account = Account::find($accountId);
+            if ($account) {
+                $account->is_re_raised = !$account->is_re_raised;
+                $account->save();
+                
+                $statusMsg = $account->is_re_raised ? 'ditandai Dinaikan Ulang' : 'dilepas dari tanda Dinaikan Ulang';
+                session()->flash('message', "Akun {$account->tiktok_username} berhasil {$statusMsg}.");
+            }
+        } else {
+            session()->flash('error', 'Hanya HR yang dapat menggunakan fitur ini.');
+        }
+    }
+
     public function render()
     {
         $query = Account::with(['region', 'device', 'creator']);

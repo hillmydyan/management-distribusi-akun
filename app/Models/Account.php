@@ -18,6 +18,7 @@ class Account extends Model
         'region_id',
         'account_status',
         'is_advertised',
+        'is_re_raised',
         'account_source',
         'created_by',
     ];
