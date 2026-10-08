@@ -34,8 +34,8 @@
                                     $problemDate = $verif->verified_at;
                                     $problemStatus = 'INVALID';
                                     $problemNotes = $verif->notes;
-                                } elseif ($account->stockChecks->whereIn('status', ['KERANJANG_LEPAS', 'BANNED', 'GANTI_DEVICE'])->count() > 0) {
-                                    $check = $account->stockChecks->whereIn('status', ['KERANJANG_LEPAS', 'BANNED', 'GANTI_DEVICE'])->first();
+                                } elseif ($account->stockChecks->whereIn('status', ['KERANJANG_LEPAS', 'BANNED'])->count() > 0) {
+                                    $check = $account->stockChecks->whereIn('status', ['KERANJANG_LEPAS', 'BANNED'])->first();
                                     $problemSource = 'Cek Stok HR';
                                     $problemDate = $check->checked_at;
                                     $problemStatus = $check->status;

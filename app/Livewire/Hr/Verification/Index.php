@@ -27,7 +27,7 @@ class Index extends Component
     {
         // Accounts that successfully passed Yellow Cart process but haven't been validated yet
         $accounts = Account::whereHas('stockChecks', function($q) {
-                $q->where('status', 'VALID');
+                $q->whereIn('status', ['VALID', 'GANTI_DEVICE']);
             })
             ->whereDoesntHave('verifications', function($q) {
                 $q->whereIn('status', ['VALID', 'INVALID']);
@@ -95,7 +95,7 @@ class Index extends Component
     public function render()
     {
         $accounts = Account::whereHas('stockChecks', function($q) {
-                $q->where('status', 'VALID');
+                $q->whereIn('status', ['VALID', 'GANTI_DEVICE']);
             })
             ->whereDoesntHave('verifications', function($q) {
                 $q->whereIn('status', ['VALID', 'INVALID']);

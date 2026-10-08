@@ -17,7 +17,7 @@ class Index extends Component
                 })
                 // Failed at HR Stock Check
                 ->orWhereHas('stockChecks', function($q) {
-                    $q->whereIn('status', ['KERANJANG_LEPAS', 'BANNED', 'GANTI_DEVICE']);
+                    $q->whereIn('status', ['KERANJANG_LEPAS', 'BANNED']);
                 })
                 // Failed at HR Verification
                 ->orWhereHas('verifications', function($q) {

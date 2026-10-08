@@ -45,7 +45,7 @@ class DashboardController extends Controller
                     $q->where('status', 'FAILED');
                 })
                 ->orWhereHas('stockChecks', function($q) {
-                    $q->whereIn('status', ['KERANJANG_LEPAS', 'BANNED', 'GANTI_DEVICE']);
+                    $q->whereIn('status', ['KERANJANG_LEPAS', 'BANNED']);
                 })
                 ->orWhereHas('verifications', function($q) {
                     $q->where('status', 'INVALID');
@@ -105,7 +105,7 @@ class DashboardController extends Controller
                     $q->where('status', 'FAILED');
                 })
                 ->orWhereHas('stockChecks', function($q) {
-                    $q->whereIn('status', ['KERANJANG_LEPAS', 'BANNED', 'GANTI_DEVICE']);
+                    $q->whereIn('status', ['KERANJANG_LEPAS', 'BANNED']);
                 })
                 ->orWhereHas('verifications', function($q) {
                     $q->where('status', 'INVALID');
