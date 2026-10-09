@@ -62,7 +62,7 @@ class Index extends Component
                     'checked_at' => now(),
                 ]);
 
-                if ($data['status'] === 'GANTI_DEVICE') {
+                if ($data['status'] === 'LOGOUT') {
                     $account = Account::find($accountId);
                     if ($account) {
                         $account->update(['account_status' => 'LOGOUT']);

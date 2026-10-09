@@ -69,7 +69,7 @@
                                                 <option value="VALID" class="bg-[#13131f]">Valid (Keranjang Kuning Benar)</option>
                                                 <option value="KERANJANG_LEPAS" class="bg-[#13131f]">Keranjang Lepas</option>
                                                 <option value="BANNED" class="bg-[#13131f]">Banned</option>
-                                                <option value="GANTI_DEVICE" class="bg-[#13131f]">Ganti Device</option>
+                                                <option value="LOGOUT" class="bg-[#13131f]">Logout</option>
                                             </select>
                                             <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                         </div>
