@@ -54,6 +54,11 @@
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     <div class="text-white font-medium">{{ $process->account->tiktok_username ?? '-' }}</div>
+                                    @if(isset($account->is_re_raised) && $account->is_re_raised)
+                                        <div class="mt-1 inline-flex items-center gap-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider w-max">
+                                            Sedang Dinaikan Ulang
+                                        </div>
+                                    @endif
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     <input wire:model="processesData.{{ $process->id }}.phone_number" type="text" placeholder="No Device" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-full transition-all">

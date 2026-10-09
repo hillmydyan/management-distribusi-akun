@@ -57,6 +57,11 @@
                                 <td class="px-5 py-4 align-top">
                                     <div class="text-slate-400 text-xs">{{ $loop->iteration }}</div>
                                     <div class="text-white font-medium mt-0.5">{{ $account->tiktok_username ?? '-' }}</div>
+                                    @if(isset($account->is_re_raised) && $account->is_re_raised)
+                                        <div class="mt-1 inline-flex items-center gap-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider w-max">
+                                            Sedang Dinaikan Ulang
+                                        </div>
+                                    @endif
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     <div class="text-sky-400 font-medium">

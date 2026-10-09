@@ -65,7 +65,7 @@ class Index extends Component
             'google_password' => 'required|string|max:255',
             'phone_number' => 'nullable|string|max:50',
             'account_region_id' => 'required|exists:regions,id',
-            'account_status' => 'required|in:ACTIVE,LOGOUT,BANNED,INACTIVE,KERANJANG_LEPAS',
+            'account_status' => 'required|in:ACTIVE,LOGOUT,BANNED,INACTIVE,KERANJANG_LEPAS,EMAIL_BERMASALAH',
         ]);
 
         $deviceId = null;

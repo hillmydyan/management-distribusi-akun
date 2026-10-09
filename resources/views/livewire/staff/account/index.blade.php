@@ -76,6 +76,7 @@
                                 <option value="BANNED" class="bg-[#13131f]">BANNED</option>
                                 <option value="INACTIVE" class="bg-[#13131f]">INACTIVE</option>
                                 <option value="KERANJANG_LEPAS" class="bg-[#13131f]">KERANJANG LEPAS</option>
+                                <option value="EMAIL_BERMASALAH" class="bg-[#13131f]">EMAIL BERMASALAH</option>
                             </select>
                             <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </div>
@@ -147,6 +148,7 @@
                             <option value="BANNED" class="bg-[#13131f]">BANNED</option>
                             <option value="INACTIVE" class="bg-[#13131f]">INACTIVE</option>
                             <option value="KERANJANG_LEPAS" class="bg-[#13131f]">KERANJANG LEPAS</option>
+                            <option value="EMAIL_BERMASALAH" class="bg-[#13131f]">EMAIL BERMASALAH</option>
                         </select>
                         <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </div>
@@ -218,6 +220,7 @@
                                                 'BANNED' => 'rose',
                                                 'LOGOUT' => 'amber',
                                                 'KERANJANG_LEPAS' => 'orange',
+                                                'EMAIL_BERMASALAH' => 'rose',
                                                 default => 'slate',
                                             };
                                         @endphp

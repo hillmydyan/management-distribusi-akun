@@ -28,7 +28,7 @@ class Edit extends Component
         'google_password' => 'nullable|string|max:255',
         'phone_number' => 'nullable|string|max:50',
         'region_id' => 'required|exists:regions,id',
-        'account_status' => 'required|in:ACTIVE,LOGOUT,BANNED,INACTIVE,KERANJANG_LEPAS',
+        'account_status' => 'required|in:ACTIVE,LOGOUT,BANNED,INACTIVE,KERANJANG_LEPAS,EMAIL_BERMASALAH',
         'username_new' => 'nullable|string|max:255',
     ];
 

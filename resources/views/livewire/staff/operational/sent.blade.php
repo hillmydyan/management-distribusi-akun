@@ -36,6 +36,11 @@
                     <div>
                         <label class="text-xs font-medium text-slate-400 mb-1.5 block">Username TikTok</label>
                         <input wire:model="tiktok_username" type="text" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:bg-white/[0.06] transition-all duration-200 w-full">
+                                    @if(isset($account->is_re_raised) && $account->is_re_raised)
+                                        <div class="mt-1 inline-flex items-center gap-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider w-max">
+                                            Sedang Dinaikan Ulang
+                                        </div>
+                                    @endif
                         @error('tiktok_username') <span class="text-rose-400 text-xs mt-1 block">{{ $message }}</span> @enderror
                     </div>
                     <div>
