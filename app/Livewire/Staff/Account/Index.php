@@ -128,14 +128,14 @@ class Index extends Component
 
         $columns = [
             'tiktok_username', 'google_email', 'google_password', 'region_id', 'phone_number', 
-            'account_status', 'is_distributed', 'marketing_name', 'is_advertised'
+            'account_status', 'is_distributed', 'marketing_name', 'is_advertised', 'username_new'
         ];
 
         $callback = function() use($columns) {
             $file = fopen('php://output', 'w');
             fputcsv($file, $columns);
-            fputcsv($file, ['@contoh_akun1', 'email1@gmail.com', 'pass123', '1', '1', 'ACTIVE', 'YES', 'Andi', 'YES']);
-            fputcsv($file, ['@contoh_akun2', 'email2@gmail.com', 'pass123', '2', '2', 'ACTIVE', 'NO', '', 'NO']);
+            fputcsv($file, ['@contoh_akun1', 'email1@gmail.com', 'pass123', '1', '1', 'ACTIVE', 'YES', 'Andi', 'YES', 'andi_tiktok_baru']);
+            fputcsv($file, ['@contoh_akun2', 'email2@gmail.com', 'pass123', '2', '2', 'ACTIVE', 'NO', '', 'NO', '']);
             fclose($file);
         };
 

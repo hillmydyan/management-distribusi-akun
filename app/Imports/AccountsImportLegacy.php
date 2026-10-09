@@ -98,6 +98,7 @@ class AccountsImportLegacy implements ToCollection, WithHeadingRow
                 \App\Models\AccountDistribution::create([
                     'account_id' => $account->id,
                     'holder_id' => $holderId,
+                    'username_new' => $row['username_new'] ?? null,
                     'status' => 'DISTRIBUTED',
                     'distributed_at' => now(),
                     'taken_at' => now(),

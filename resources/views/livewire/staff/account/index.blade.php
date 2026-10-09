@@ -104,7 +104,7 @@
                     Download Template CSV
                 </button>
             </div>
-            <p class="text-sm text-slate-400 mb-6">Pastikan file memiliki header: <code class="bg-[#13131f] ring-1 ring-white/10 px-1.5 py-0.5 rounded font-mono text-slate-300">tiktok_username, google_email, google_password, region_id, phone_number, account_status, is_distributed, marketing_name, is_advertised</code></p>
+            <p class="text-sm text-slate-400 mb-6">Pastikan file memiliki header: <code class="bg-[#13131f] ring-1 ring-white/10 px-1.5 py-0.5 rounded font-mono text-slate-300">tiktok_username, google_email, google_password, region_id, phone_number, account_status, is_distributed, marketing_name, is_advertised, username_new</code></p>
             <form wire:submit.prevent="saveExcel">
                 <input wire:model="excel_file" type="file" required accept=".xlsx, .xls, .csv" class="mb-4 block w-full text-sm text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-500/10 file:text-emerald-400 hover:file:bg-emerald-500/20 file:ring-1 file:ring-emerald-500/30 transition cursor-pointer">
                 @error('excel_file') <span class="text-rose-400 text-xs block mb-4">{{ $message }}</span> @enderror
