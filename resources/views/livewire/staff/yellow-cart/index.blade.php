@@ -99,7 +99,7 @@
                                                 <select wire:model="processesData.{{ $account->id }}.failure_category_id" class="bg-rose-500/[0.05] ring-1 ring-rose-500/30 rounded-xl px-3.5 py-2 text-sm text-rose-200 focus:outline-none focus:ring-2 focus:ring-rose-500/40 focus:bg-rose-500/[0.08] transition-all duration-200 w-full appearance-none cursor-pointer pr-10">
                                                     <option value="" class="bg-[#13131f] text-rose-500/50">-- Pilih Kategori Gagal --</option>
                                                     @foreach($failureCategories as $cat)
-                                                        <option value="{{ $cat->id }}" class="bg-[#13131f]">{{ $cat->name }}</option>
+                                                        <option value="{{ $cat->id }}" class="bg-[#13131f]">{{ str_replace(['Keranjang Kuning Gagal', 'Keranjang Kuning Lepas'], ['Gagal Kerkun', 'Kerkun Lepas'], $cat->name) }}</option>
                                                     @endforeach
                                                 </select>
                                                 <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-500/70 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>

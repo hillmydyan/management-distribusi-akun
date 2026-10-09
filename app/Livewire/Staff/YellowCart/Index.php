@@ -23,7 +23,9 @@ class Index extends Component
 
     public function mount()
     {
-        $this->failureCategories = YellowCartFailureCategory::where('status', 'ACTIVE')->get();
+        $this->failureCategories = YellowCartFailureCategory::where('status', 'ACTIVE')
+            ->whereIn('name', ['Keranjang Kuning Gagal', 'Keranjang Kuning Lepas'])
+            ->get();
         $this->loadData();
     }
 
