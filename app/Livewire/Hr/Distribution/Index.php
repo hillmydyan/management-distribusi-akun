@@ -30,7 +30,9 @@ class Index extends Component
     public function mount()
     {
         $this->holders = MarketingHolder::where('status', 'ACTIVE')->get();
-        $this->conditions = AccountCondition::where('status', 'ACTIVE')->get();
+        $this->conditions = AccountCondition::where('status', 'ACTIVE')
+            ->whereNotIn('name', ['Akun Tidak Naik', 'Akun Belum Dipakai', 'Ganti Device', 'Riset Pabrik'])
+            ->get();
         $this->loadData();
     }
 
