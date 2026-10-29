@@ -33,13 +33,23 @@ class AccountsImport implements ToCollection, WithHeadingRow
 
             $account_number = 'ACC-' . date('Ymd') . '-' . strtoupper(Str::random(4));
 
+            $regionVal = trim($row['region_id'] ?? '');
+            if (is_numeric($regionVal)) {
+                $regionId = $regionVal;
+            } else {
+                $region = \App\Models\Region::where('name', 'LIKE', '%' . $regionVal . '%')
+                    ->orWhere('code', 'LIKE', $regionVal)
+                    ->first();
+                $regionId = $region ? $region->id : 1;
+            }
+
             $account = Account::create([
                 'account_number' => $account_number,
                 'tiktok_username' => $row['tiktok_username'] ?? null,
                 'google_email' => $row['google_email'],
                 'google_password' => encrypt($row['google_password']),
                 'device_id' => $deviceId,
-                'region_id' => $row['region_id'],
+                'region_id' => $regionId,
                 'account_status' => $row['account_status'] ?? 'ACTIVE',
                 'account_source' => 'NEW',
                 'created_by' => Auth::id(),

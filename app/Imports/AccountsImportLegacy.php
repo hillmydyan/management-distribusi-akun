@@ -43,7 +43,9 @@ class AccountsImportLegacy implements ToCollection, WithHeadingRow
             if (is_numeric($regionVal)) {
                 $regionId = $regionVal;
             } else {
-                $region = \App\Models\Region::where('name', 'LIKE', '%' . $regionVal . '%')->first();
+                $region = \App\Models\Region::where('name', 'LIKE', '%' . $regionVal . '%')
+                    ->orWhere('code', 'LIKE', $regionVal)
+                    ->first();
                 $regionId = $region ? $region->id : 1; // Default to Indonesia jika tidak ketemu
             }
 

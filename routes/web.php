@@ -49,6 +49,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // SUPER ADMIN ROUTES
     Route::group(['middleware' => ['role:super_admin']], function () {
         Route::get('/super-admin/users', \App\Livewire\SuperAdmin\User\Index::class)->name('super-admin.users.index');
+        Route::get('/super-admin/regions', \App\Livewire\SuperAdmin\Region\Index::class)->name('super-admin.regions.index');
     });
 });
 

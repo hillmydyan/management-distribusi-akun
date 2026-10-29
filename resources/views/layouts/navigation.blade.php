@@ -39,6 +39,7 @@
 
             @role('super_admin')
                 <x-nav-link :href="route('super-admin.users.index')" :active="request()->routeIs('super-admin.users.*')">Manajemen Pengguna</x-nav-link>
+                <x-nav-link :href="route('super-admin.regions.index')" :active="request()->routeIs('super-admin.regions.*')">Manajemen Region</x-nav-link>
             @endrole
         </div>
 
@@ -98,6 +99,11 @@
                 <x-responsive-nav-link :href="route('staff.operational.sent')" :active="request()->routeIs('staff.operational.sent')">Kirim ke Operasional</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('staff.operational.returned')" :active="request()->routeIs('staff.operational.returned')">Akun Dikembalikan</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('staff.yellow-cart.index')" :active="request()->routeIs('staff.yellow-cart.*')">Keranjang Kuning</x-responsive-nav-link>
+            @endrole
+
+            @role('super_admin')
+                <x-responsive-nav-link :href="route('super-admin.users.index')" :active="request()->routeIs('super-admin.users.*')">Manajemen Pengguna</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('super-admin.regions.index')" :active="request()->routeIs('super-admin.regions.*')">Manajemen Region</x-responsive-nav-link>
             @endrole
         </div>
 

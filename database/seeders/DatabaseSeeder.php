@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Mexico', 'code' => 'MX'],
         ];
         foreach ($regions as $region) {
-            Region::create($region);
+            Region::firstOrCreate(['name' => $region['name']], $region);
         }
 
         \App\Models\AccountCategory::create(['name' => 'Akun Baru']);
