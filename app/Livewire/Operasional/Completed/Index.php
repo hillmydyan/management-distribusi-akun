@@ -9,8 +9,13 @@ use Illuminate\Support\Facades\Auth;
 
 class Index extends Component
 {
+    public $search = '';
     public $returnCategories = [];
     public $isAdvertised = [];
+
+    protected $queryString = [
+        'search' => ['except' => ''],
+    ];
 
     public function mount()
     {
@@ -20,7 +25,7 @@ class Index extends Component
             ->get();
             
         foreach ($processes as $process) {
-            $this->isAdvertised[$process->account_id] = (bool) $process->account->is_advertised;
+            $this->isAdvertised[$process->account_id] = (bool) optional($process->account)->is_advertised;
         }
     }
 
@@ -78,14 +83,35 @@ class Index extends Component
 
     public function render()
     {
-        $processes = OperationalProcess::with(['account.region'])
+        $query = OperationalProcess::with(['account.region'])
             ->where('pic_user_id', Auth::id())
+            ->where('status', 'COMPLETED');
+
+        if (!empty($this->search)) {
+            $searchTerm = '%' . trim($this->search) . '%';
+            $query->where(function ($q) use ($searchTerm) {
+                $q->whereHas('account', function ($accountQuery) use ($searchTerm) {
+                    $accountQuery->where('tiktok_username', 'like', $searchTerm)
+                        ->orWhere('google_email', 'like', $searchTerm)
+                        ->orWhere('account_number', 'like', $searchTerm)
+                        ->orWhereHas('region', function ($regionQuery) use ($searchTerm) {
+                            $regionQuery->where('name', 'like', $searchTerm)
+                                ->orWhere('code', 'like', $searchTerm);
+                        });
+                })
+                ->orWhere('period', 'like', $searchTerm);
+            });
+        }
+
+        $processes = $query->latest('completed_at')->get();
+
+        $totalCount = OperationalProcess::where('pic_user_id', Auth::id())
             ->where('status', 'COMPLETED')
-            ->latest()
-            ->get();
+            ->count();
 
         return view('livewire.operasional.completed.index', [
             'processes' => $processes,
+            'totalCount' => $totalCount,
         ])->layout('layouts.app');
     }
 }
