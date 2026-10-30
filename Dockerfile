@@ -38,5 +38,12 @@ COPY . /var/www
 # Copy frontend build from step 1
 COPY --from=frontend /app/public/build /var/www/public/build
 
-# Set permissions
-RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
+# Create necessary directories and set permissions
+RUN mkdir -p /var/www/storage/app/public \
+    /var/www/storage/framework/cache/data \
+    /var/www/storage/framework/sessions \
+    /var/www/storage/framework/views \
+    /var/www/storage/logs \
+    /var/www/bootstrap/cache \
+    && chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache \
+    && chmod -R 775 /var/www/storage /var/www/bootstrap/cache
