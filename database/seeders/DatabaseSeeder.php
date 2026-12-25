@@ -72,6 +72,7 @@ class DatabaseSeeder extends Seeder
             'Keranjang Kuning Gagal',
             'Email Bermasalah',
             'Keranjang Kuning Lepas',
+            'Keranjang Kuning Ditolak',
             'Ganti Device',
             'Riset Pabrik',
         ];
@@ -84,6 +85,7 @@ class DatabaseSeeder extends Seeder
             'Aktif',
             'Banned',
             'Akun Tidak Naik',
+            'Bermasalah Verifikasi',
             'Akun Belum Dipakai',
             'Keranjang Kuning Lepas',
             'Email Bermasalah',

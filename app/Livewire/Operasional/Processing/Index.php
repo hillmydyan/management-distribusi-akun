@@ -82,37 +82,55 @@ class Index extends Component
         $this->loadData();
     }
 
+    /**
+     * Catatan arsitektur (PERUBAHAN 3, 4 & 5): method ini TIDAK lagi perlu
+     * cek manual "apakah BANNED/INACTIVE" - begitu account_status di-update
+     * di bawah ke status bermasalah apa pun (lihat
+     * AccountProblemService::PROBLEMATIC_STATUSES), App\Observers\AccountObserver
+     * otomatis mengeluarkan proses ini dari antrean (set FAILED) dan
+     * mencatat riwayatnya. Jalur ini sama dengan jalur HR Edit, Yellow
+     * Cart, dll - satu logic di observer, bukan di controller ini.
+     */
     private function saveProcess(OperationalProcess $process, array $data)
     {
+        $newAccountStatus = $data['account_status'] ?? null;
+        $accountStatusChanged = $process->account
+            && isset($data['account_status'])
+            && $process->account->account_status !== $newAccountStatus;
+
         $finalProcessStatus = $data['status'] ?? $process->status;
-        if (($data['account_status'] ?? '') === 'BANNED') {
-            $finalProcessStatus = 'FAILED';
-        }
 
         $process->update([
-            'follower' => $data['follower'] ?? 0,
+            // ponytail: buang pemisah ribuan (. , spasi) dari input; desimal/"2,3K" tidak didukung
+            'follower' => (int) preg_replace('/\D/', '', (string) ($data['follower'] ?? '')),
             'period' => $data['period'] ?? null,
             'status' => $finalProcessStatus,
             'notes' => $data['notes'] ?? null,
             'started_at' => $process->started_at ?? now(),
         ]);
 
-        if ($finalProcessStatus === 'COMPLETED' || $finalProcessStatus === 'FAILED') {
+        if ($finalProcessStatus === 'COMPLETED') {
             $process->update(['completed_at' => now()]);
         }
 
-        // Update Account Status if it was changed
-        if ($process->account && isset($data['account_status']) && $process->account->account_status !== $data['account_status']) {
+        if ($accountStatusChanged) {
             $process->account->update([
-                'account_status' => $data['account_status']
+                'account_status' => $newAccountStatus
             ]);
-            
-            AccountHistory::create([
-                'account_id' => $process->account_id,
-                'user_id' => Auth::id(),
-                'action' => 'UPDATE_STATUS',
-                'description' => 'Status akun diubah menjadi ' . $data['account_status'],
-            ]);
+
+            // AccountObserver sudah menangani kasus status bermasalah
+            // (Banned/Inactive/dll) secara otomatis lewat event "updated"
+            // di atas - termasuk mengubah proses ini jadi FAILED kalau
+            // perlu. Riwayat UPDATE_STATUS biasa ini tetap dicatat untuk
+            // kasus status BUKAN bermasalah (misal ACTIVE/LOGOUT).
+            if (!\App\Services\AccountProblemService::isProblematic($newAccountStatus)) {
+                AccountHistory::create([
+                    'account_id' => $process->account_id,
+                    'user_id' => Auth::id(),
+                    'action' => 'UPDATE_STATUS',
+                    'description' => 'Status akun diubah menjadi ' . $newAccountStatus,
+                ]);
+            }
         }
 
         // Update Device / Phone Number
@@ -183,3 +201,4 @@ class Index extends Component
         ])->layout('layouts.app');
     }
 }
+

@@ -8,7 +8,7 @@
     </x-slot>
 
     <div class="space-y-8">
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-4 mb-6">
             
             <!-- Total Keseluruhan Akun : Info -->
             <div class="group relative bg-white/[0.04] ring-1 ring-white/[0.08] rounded-2xl p-5 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:ring-indigo-400/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.3),0_0_24px_rgba(129,140,248,0.12)]">
@@ -69,6 +69,16 @@
                 <p class="text-xs font-medium text-slate-400 tracking-wide">Kerkun Berhasil</p>
                 <p class="text-4xl font-bold mt-1 bg-gradient-to-r from-violet-300 to-purple-400 bg-clip-text text-transparent">{{ number_format($kerkunBerhasil) }}</p>
             </div>
+
+            <!-- Akun Ditolak : Keranjang Kuning Ditolak (klik untuk detail) -->
+            <a href="{{ route('staff.yellow-cart.rejected') }}" class="group relative bg-white/[0.04] ring-1 ring-white/[0.08] rounded-2xl p-5 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:ring-pink-400/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.3),0_0_24px_rgba(244,114,182,0.12)] block cursor-pointer">
+                <div class="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-pink-500/10 blur-2xl group-hover:bg-pink-500/20 transition-colors"></div>
+                <div class="w-9 h-9 rounded-xl bg-pink-500/15 ring-1 ring-pink-500/20 flex items-center justify-center mb-4">
+                    <svg class="w-[18px] h-[18px] text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </div>
+                <p class="text-xs font-medium text-slate-400 tracking-wide">Akun Ditolak</p>
+                <p class="text-4xl font-bold mt-1 bg-gradient-to-r from-pink-300 to-fuchsia-400 bg-clip-text text-transparent">{{ number_format($akunDitolak) }}</p>
+            </a>
 
             <!-- Akun Bermasalah : Merah Tua/Pink -->
             <div class="group relative bg-white/[0.04] ring-1 ring-white/[0.08] rounded-2xl p-5 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:ring-rose-400/30 hover:shadow-[0_8px_30px_rgba(0,0,0,0.3),0_0_24px_rgba(244,63,94,0.12)]">

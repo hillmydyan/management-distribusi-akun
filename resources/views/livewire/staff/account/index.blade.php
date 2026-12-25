@@ -219,6 +219,7 @@
                                                 'ACTIVE' => 'emerald',
                                                 'BANNED' => 'rose',
                                                 'LOGOUT' => 'amber',
+                                                'INACTIVE' => 'orange',
                                                 'KERANJANG_LEPAS' => 'orange',
                                                 'EMAIL_BERMASALAH' => 'rose',
                                                 default => 'slate',

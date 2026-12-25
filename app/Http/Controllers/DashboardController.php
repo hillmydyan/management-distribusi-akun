@@ -27,14 +27,26 @@ class DashboardController extends Controller
             // "akun di proses" (dalam tahap Operasional: SENT, RECEIVED, ON_PROGRESS)
             $akunDiproses = \App\Models\OperationalProcess::whereIn('status', ['SENT', 'RECEIVED', 'ON_PROGRESS'])->count();
             
-            // "akun gagal kerkun" (Hanya yang kategorinya "Gagal Keranjang Kuning")
+            // "akun gagal kerkun" — khusus subkategori Gagal Keranjang Kuning.
+            // BUG LAMA: nama kategori di query ('Gagal Keranjang Kuning') terbalik
+            // dari nama asli di tabel yellow_cart_failure_categories ('Keranjang
+            // Kuning Gagal'), jadi query ini selalu 0. Akun Bermasalah di bawah
+            // tidak kena bug ini karena tidak filter per nama kategori.
             $akunGagalKerkun = \App\Models\YellowCartProcess::where('status', 'FAILED')
                 ->whereHas('failureCategory', function($q) {
-                    $q->where('name', 'Gagal Keranjang Kuning');
+                    $q->where('name', 'Keranjang Kuning Gagal');
                 })->count();
             
             // "kun kerkun lepas" (Dari status akun ATAU dari proses gagal kategori lepas)
             $akunKerkunLepas = \App\Models\Account::where('account_status', 'KERANJANG_LEPAS')->count();
+
+            // "akun ditolak" — khusus subkategori Keranjang Kuning Ditolak, sama
+            // pola dengan Gagal Keranjang Kuning di atas. Tidak tercampur kategori
+            // lain karena filter persis berdasarkan nama kategori gagalnya.
+            $akunDitolak = \App\Models\YellowCartProcess::where('status', 'FAILED')
+                ->whereHas('failureCategory', function($q) {
+                    $q->where('name', 'Keranjang Kuning Ditolak');
+                })->count();
             
             // "kerkun berhasil"
             $kerkunBerhasil = \App\Models\YellowCartProcess::where('status', 'SUCCESS')->count();
@@ -54,7 +66,7 @@ class DashboardController extends Controller
             })->count();
 
             return view('dashboard.staff', compact(
-                'regions', 'totalAkun', 'totalAkunAktif', 'akunDiproses', 'akunGagalKerkun', 'akunKerkunLepas', 'kerkunBerhasil', 'akunBermasalah'
+                'regions', 'totalAkun', 'totalAkunAktif', 'akunDiproses', 'akunGagalKerkun', 'akunKerkunLepas', 'akunDitolak', 'kerkunBerhasil', 'akunBermasalah'
             ));
         } elseif ($user->hasRole('operasional')) {
             $akunMasuk = \App\Models\OperationalProcess::where('pic_user_id', $user->id)
@@ -70,6 +82,9 @@ class DashboardController extends Controller
                 ->count();
                 
             $totalAkunIklan = \App\Models\Account::where('is_advertised', true)->count();
+
+            // Akun berstatus LOGOUT (kategori akun) - kartu baru diminta hillmy
+            $akunLogout = \App\Models\Account::where('account_status', 'LOGOUT')->count();
             
             // Chart Data: Tren Penyelesaian (7 Hari Terakhir)
             $weeklyCompletedData = [];
@@ -83,7 +98,7 @@ class DashboardController extends Controller
                     ->count();
             }
 
-            return view('dashboard.operasional', compact('akunMasuk', 'onProgress', 'selesai', 'totalAkunIklan', 'weeklyCompletedLabels', 'weeklyCompletedData'));
+            return view('dashboard.operasional', compact('akunMasuk', 'onProgress', 'selesai', 'totalAkunIklan', 'akunLogout', 'weeklyCompletedLabels', 'weeklyCompletedData'));
         } elseif ($user->hasRole('hr')) {
             $totalAkun = \App\Models\Account::count();
             

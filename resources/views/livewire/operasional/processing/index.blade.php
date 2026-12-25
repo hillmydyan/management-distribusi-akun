@@ -89,7 +89,7 @@
                                     <input wire:model="processesData.{{ $process->id }}.phone_number" type="text" placeholder="No Device" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-full transition-all">
                                 </td>
                                 <td class="px-5 py-4 align-top">
-                                    <input wire:model="processesData.{{ $process->id }}.follower" type="number" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-full transition-all">
+                                    <input wire:model="processesData.{{ $process->id }}.follower" type="text" inputmode="numeric" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-full transition-all">
                                 </td>
                                 <td class="px-5 py-4 align-top">
                                     <input wire:model="processesData.{{ $process->id }}.period" type="text" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-full transition-all">
@@ -100,6 +100,7 @@
                                             <option value="ACTIVE" class="bg-[#13131f]">ACTIVE</option>
                                             <option value="LOGOUT" class="bg-[#13131f]">LOGOUT</option>
                                             <option value="BANNED" class="bg-[#13131f]">BANNED</option>
+                                            <option value="INACTIVE" class="bg-[#13131f]">INACTIVE</option>
                                         </select>
                                         <svg class="absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                     </div>

@@ -6,6 +6,17 @@
             <h1 class="text-2xl font-semibold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
                 {{ __('Akun Bermasalah (HR)') }}
             </h1>
+
+            <!-- Filter Alasan (Email Bermasalah) -->
+            <div class="relative">
+                <select wire:model.live="reasonFilter" class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 appearance-none cursor-pointer pr-9">
+                    <option value="" class="bg-[#13131f]">Semua Alasan</option>
+                    <option value="INACTIVE" class="bg-[#13131f]">Inactive</option>
+                    <option value="BANNED" class="bg-[#13131f]">Banned</option>
+                    <option value="OTHER" class="bg-[#13131f]">Lainnya</option>
+                </select>
+                <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </div>
         </div>
 
         <div class="bg-white/[0.03] ring-1 ring-white/[0.08] rounded-2xl overflow-hidden">
@@ -26,6 +37,7 @@
                                 $problemDate = null;
                                 $problemStatus = '-';
                                 $problemNotes = '-';
+                                $badgeColor = 'rose';
 
                                 // Check from latest step backwards
                                 if ($account->verifications->where('status', 'INVALID')->count() > 0) {
@@ -46,6 +58,17 @@
                                     $problemDate = $cart->processed_at;
                                     $problemStatus = 'GAGAL (' . optional($cart->failureCategory)->name . ')';
                                     $problemNotes = $cart->notes;
+                                } elseif ($account->account_status === 'INACTIVE') {
+                                    $problemSource = 'Status Akun';
+                                    $problemDate = $account->updated_at;
+                                    $problemStatus = 'INACTIVE';
+                                    $badgeColor = 'amber';
+                                    $problemNotes = 'Akun ditandai Inactive.';
+                                } elseif ($account->account_status === 'BANNED') {
+                                    $problemSource = 'Status Akun';
+                                    $problemDate = $account->updated_at;
+                                    $problemStatus = 'BANNED';
+                                    $problemNotes = 'Akun ditandai Banned.';
                                 } elseif (!in_array($account->account_status, ['ACTIVE', 'LOGOUT'])) {
                                     $problemSource = 'Daftar Akun (Edit Manual)';
                                     $problemDate = $account->updated_at;
@@ -71,7 +94,7 @@
                                     @endif
                                 </td>
                                 <td class="px-5 py-4 align-top">
-                                    <span class="inline-flex items-center gap-1.5 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded-md px-2 py-1 text-xs font-bold uppercase tracking-wider">
+                                    <span class="inline-flex items-center gap-1.5 bg-{{ $badgeColor }}-500/10 text-{{ $badgeColor }}-400 border border-{{ $badgeColor }}-500/20 rounded-md px-2 py-1 text-xs font-bold uppercase tracking-wider">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                                         {{ str_replace('_', ' ', $problemStatus) }}
                                     </span>
@@ -100,3 +123,4 @@
         </div>
     </div>
 </div>
+

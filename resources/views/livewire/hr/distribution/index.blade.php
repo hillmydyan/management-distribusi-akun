@@ -8,12 +8,29 @@
             </h1>
             
             @if(count($accounts) > 0)
-            <button wire:click="simpanSemua" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-400 hover:to-blue-400 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.35)] hover:shadow-[0_0_28px_rgba(99,102,241,0.5)] active:scale-[0.98] transition-all duration-200">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                </svg>
-                Simpan Distribusi Terpilih
-            </button>
+            <div class="flex items-center gap-3">
+                @if($this->selectedCount > 0)
+                    <span class="text-xs font-semibold text-indigo-300 bg-indigo-500/10 ring-1 ring-indigo-500/20 rounded-lg px-3 py-1.5">
+                        {{ $this->selectedCount }} / {{ count($accounts) }} terpilih
+                    </span>
+                @endif
+                <button wire:click="simpanSemua" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-500 to-blue-500 hover:from-indigo-400 hover:to-blue-400 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.35)] hover:shadow-[0_0_28px_rgba(99,102,241,0.5)] active:scale-[0.98] transition-all duration-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                    Simpan Distribusi Terpilih
+                </button>
+            </div>
+            @endif
+        </div>
+
+        <div class="w-full sm:w-96 relative mb-5">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <input wire:model.live.debounce.300ms="search" type="text" placeholder="Cari username atau nama pemegang..." class="bg-white/[0.04] ring-1 ring-white/10 rounded-xl pl-10 pr-9 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-full transition-all">
+            @if(!empty($search))
+                <button wire:click="$set('search', '')" title="Hapus pencarian" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
             @endif
         </div>
 
@@ -50,7 +67,19 @@
                 <table class="w-full text-sm min-w-[1100px]">
                     <thead>
                         <tr>
-                            <th class="w-[5%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">PILIH</th>
+                            <th class="w-[5%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">
+                                @if(count($accounts) > 0)
+                                    <input type="checkbox"
+                                        wire:model.live="selectAll"
+                                        wire:key="select-all-checkbox"
+                                        x-data
+                                        x-effect="$el.indeterminate = @js($this->isIndeterminate)"
+                                        class="w-4 h-4 rounded border-white/20 bg-white/5 accent-indigo-500 focus:ring-indigo-500/50 cursor-pointer"
+                                        title="Pilih Semua">
+                                @else
+                                    PILIH
+                                @endif
+                            </th>
                             <th class="w-[15%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">AKUN</th>
                             <th class="w-[25%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">PEMEGANG / TANGGAL AMBIL</th>
                             <th class="w-[20%] px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-white/[0.06]">USERNAME BARU (OPSIONAL)</th>
@@ -62,7 +91,8 @@
                             <tr wire:key="account-{{ $account->id }}" class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150">
                                 <td class="px-5 py-4 align-top">
                                     <div class="mt-1">
-                                        <input wire:model="distributionsData.{{ $account->id }}.is_distribute" type="checkbox" 
+                                        <input wire:model.live="distributionsData.{{ $account->id }}.is_distribute" type="checkbox" 
+                                            wire:key="checkbox-{{ $account->id }}"
                                             class="w-4 h-4 rounded border-white/20 bg-white/5 accent-indigo-500 focus:ring-indigo-500/50 cursor-pointer">
                                     </div>
                                 </td>
@@ -134,3 +164,4 @@
         </div>
     </div>
 </div>
+
