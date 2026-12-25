@@ -16,6 +16,12 @@ class Index extends Component
     public $holders = [];
     public $conditions = [];
     public $newHolderName = '';
+    public $search = '';
+
+    // Select All checkbox state. Always re-derived from the real per-row
+    // data (see syncSelectAllState) instead of being trusted standalone,
+    // so it can never drift out of sync with actual selections.
+    public $selectAll = false;
 
     protected $rules = [
         'distributionsData' => 'array',
@@ -31,7 +37,7 @@ class Index extends Component
     {
         $this->holders = MarketingHolder::where('status', 'ACTIVE')->get();
         $this->conditions = AccountCondition::where('status', 'ACTIVE')
-            ->whereNotIn('name', ['Akun Tidak Naik', 'Akun Belum Dipakai', 'Ganti Device', 'Riset Pabrik'])
+            ->whereNotIn('name', ['Akun Belum Dipakai', 'Ganti Device', 'Riset Pabrik'])
             ->get();
         $this->loadData();
     }
@@ -47,9 +53,14 @@ class Index extends Component
             })
             ->get();
 
+        // Preserve in-progress selections/edits for accounts still present
+        // in the refreshed dataset, keyed by the account's unique id (never
+        // by array position) so rows can't silently swap selection state.
+        $previousData = $this->distributionsData;
+
         $this->distributionsData = [];
         foreach ($accounts as $account) {
-            $this->distributionsData[$account->id] = [
+            $this->distributionsData[$account->id] = $previousData[$account->id] ?? [
                 'holder_id' => '',
                 'username_new' => '',
                 'account_condition_id' => '',
@@ -58,6 +69,65 @@ class Index extends Component
                 'is_distribute' => false,
             ];
         }
+
+        $this->syncSelectAllState();
+    }
+
+    /**
+     * Fires when the header checkbox is toggled by the user. Applies the
+     * new value to every currently-rendered row, keyed by account id.
+     */
+    public function updatedSelectAll($value)
+    {
+        foreach ($this->distributionsData as $accountId => $data) {
+            $this->distributionsData[$accountId]['is_distribute'] = (bool) $value;
+        }
+    }
+
+    /**
+     * Generic Livewire property-updated hook. Used to detect any individual
+     * row checkbox change (distributionsData.{id}.is_distribute) and
+     * re-derive the Select All checkbox from the real data, so toggling one
+     * row can never leave Select All showing a stale/wrong state.
+     */
+    public function updated($name, $value)
+    {
+        if (str_starts_with($name, 'distributionsData.') && str_ends_with($name, '.is_distribute')) {
+            $this->syncSelectAllState();
+        }
+    }
+
+    private function syncSelectAllState(): void
+    {
+        $total = count($this->distributionsData);
+
+        if ($total === 0) {
+            $this->selectAll = false;
+            return;
+        }
+
+        $selectedCount = 0;
+        foreach ($this->distributionsData as $data) {
+            if (!empty($data['is_distribute'])) {
+                $selectedCount++;
+            }
+        }
+
+        // Fully selected => checked; none or partial => unchecked (partial
+        // is exposed separately via isIndeterminate for the UI to render
+        // the native indeterminate visual honestly).
+        $this->selectAll = $selectedCount === $total;
+    }
+
+    public function getSelectedCountProperty()
+    {
+        return count(array_filter($this->distributionsData, fn($data) => !empty($data['is_distribute'])));
+    }
+
+    public function getIsIndeterminateProperty()
+    {
+        $count = $this->selectedCount;
+        return $count > 0 && $count < count($this->distributionsData);
     }
 
     public function tambahHolder()
@@ -80,8 +150,24 @@ class Index extends Component
     {
         $this->validate();
 
+        // Re-fetch which account ids are currently valid for distribution.
+        // Guards against acting on stale/removed rows and prevents a
+        // double-submit replaying already-distributed accounts.
+        $validAccountIds = Account::whereHas('verifications', function($q) {
+                $q->where('status', 'VALID');
+            })
+            ->whereDoesntHave('distributions', function($q) {
+                $q->where('status', 'DISTRIBUTED');
+            })
+            ->pluck('id')
+            ->flip();
+
         $count = 0;
         foreach ($this->distributionsData as $accountId => $data) {
+            if (!isset($validAccountIds[$accountId])) {
+                continue;
+            }
+
             if ($data['is_distribute'] && !empty($data['holder_id'])) {
                 AccountDistribution::create([
                     'account_id' => $accountId,
@@ -100,13 +186,15 @@ class Index extends Component
                     'action' => 'DISTRIBUTED_TO_MARKETING',
                     'description' => 'Didistribusikan ke Marketing',
                 ]);
-                
+
                 $count++;
             }
         }
 
         if ($count > 0) {
             session()->flash('message', $count . ' akun berhasil didistribusikan.');
+            // Distributed accounts drop out of the base query, so reloading
+            // also clears their now-invalid selection state automatically.
             $this->loadData();
         } else {
             session()->flash('error', 'Pilih minimal satu akun dengan mencentang checkbox dan mengisi pemegang akun.');
@@ -127,8 +215,26 @@ class Index extends Component
             ->latest()
             ->get();
 
+        $term = trim($this->search);
+        if ($term !== '') {
+            // Filter in PHP, not DB: "pemegang" here is still an
+            // in-progress dropdown selection (distributionsData.holder_id),
+            // not a saved relation, so it can't be queried via whereHas.
+            $accounts = $accounts->filter(function ($account) use ($term) {
+                if (stripos($account->tiktok_username ?? '', $term) !== false) {
+                    return true;
+                }
+
+                $holderId = $this->distributionsData[$account->id]['holder_id'] ?? null;
+                $holderName = $holderId ? optional($this->holders->firstWhere('id', $holderId))->name : null;
+
+                return $holderName && stripos($holderName, $term) !== false;
+            });
+        }
+
         return view('livewire.hr.distribution.index', [
             'accounts' => $accounts,
         ])->layout('layouts.app');
     }
 }
+

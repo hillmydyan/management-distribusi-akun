@@ -43,7 +43,7 @@
                     </thead>
                     <tbody>
                         @forelse ($accounts as $account)
-                            <tr class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150">
+                            <tr wire:key="yellow-cart-{{ $account->id }}" class="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.03] transition-colors duration-150">
                                 <td class="px-5 py-4 align-top">
                                     <div class="text-slate-400 text-sm font-medium">{{ $loop->iteration }}</div>
                                 </td>

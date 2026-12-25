@@ -20,6 +20,32 @@ class AccountsImportLegacy implements ToCollection, WithHeadingRow
                 continue;
             }
 
+            // Cegah duplikat: kalau email (atau username TikTok, kalau ada) sudah
+            // pernah dipakai akun lain di sistem, lewati baris ini alih-alih bikin
+            // baris akun baru yang terpisah dari riwayat akun lama.
+            $email = trim($row['google_email']);
+            $tiktokUsername = isset($row['tiktok_username']) ? trim($row['tiktok_username']) : null;
+
+            $existing = Account::where('google_email', $email)
+                ->orWhere(function ($q) use ($tiktokUsername) {
+                    if (!empty($tiktokUsername)) {
+                        $q->where('tiktok_username', $tiktokUsername);
+                    } else {
+                        $q->whereRaw('1 = 0');
+                    }
+                })
+                ->first();
+
+            if ($existing) {
+                AccountHistory::create([
+                    'account_id' => $existing->id,
+                    'user_id' => Auth::id(),
+                    'action' => 'IMPORT_SKIPPED_DUPLICATE',
+                    'description' => 'Baris Excel Legacy dilewati: akun dengan email/username ini sudah ada (account_id ' . $existing->id . '), bukan dibuat baris baru.',
+                ]);
+                continue;
+            }
+
             $deviceId = null;
             $phoneNumber = $row['phone_number'] ?? $row['no_hp'] ?? null;
             if (!empty($phoneNumber)) {
@@ -117,3 +143,4 @@ class AccountsImportLegacy implements ToCollection, WithHeadingRow
         }
     }
 }
+

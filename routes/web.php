@@ -27,6 +27,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         
         Route::get('/staff/yellow-cart', \App\Livewire\Staff\YellowCart\Index::class)->name('staff.yellow-cart.index');
         Route::get('/staff/yellow-cart/{id}', \App\Livewire\Staff\YellowCart\Process::class)->name('staff.yellow-cart.process');
+        Route::get('/staff/yellow-cart-rejected', \App\Livewire\Staff\YellowCart\Rejected::class)->name('staff.yellow-cart.rejected');
     });
 
     // OPERASIONAL ROUTES
